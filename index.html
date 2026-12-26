@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NilyFly — Туры по Таджикистану и всему миру из Душанбе</title>
+  <meta name="description" content="NilyFly — туристическое агентство в Душанбе. Индивидуальные туры по Таджикистану и 39 направлениям мира, онлайн-конструктор маршрута и прозрачный расчёт в TJS и USD." />
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-elevated: #0d1b2e;
+      --card: #11223a;
+      --card-hover: #162c4b;
+      --border: rgba(148, 185, 235, 0.16);
+      --text: #f3f7fc;
+      --muted: #9eb3cc;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --shadow: 0 18px 42px rgba(2, 8, 20, 0.45);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #0f2544 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: min(1220px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 17, 31, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #04101f;
+      font-weight: 900;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .nav a:hover { color: var(--text); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 0.82rem;
+      color: #dbeafe;
+      white-space: nowrap;
+    }
+    .clock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .pill-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: 0.2s;
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      color: #04101f;
+    }
+
+    .fav-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .fav-toggle-btn.active {
+      border-color: var(--accent-2);
+      color: #fde68a;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 34px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 60ch;
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #04101f;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 12px;
+      transition: transform 0.18s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: rgba(13, 27, 46, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    .stat-box span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      min-height: 360px;
+      background: linear-gradient(135deg, #0f294a, #1d4ed8);
+    }
+    .hero-card img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-card-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(7, 17, 31, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+    }
+
+    /* Sections */
+    .section {
+      padding: 34px 0;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+    }
+    .rate-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .rate-banner strong { color: #fde68a; }
+
+    /* Filters */
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* Catalog grid */
+    .tours-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .tour-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .tour-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .tour-media {
+      position: relative;
+      height: 196px;
+      background: linear-gradient(135deg, #102a4c, #1e3a8a);
+      overflow: hidden;
+    }
+    .tour-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(135deg, #0c2442 0%, #1d4ed8 55%, #0284c7 100%);
+    }
+    .img-fallback span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #bae6fd;
+    }
+    .img-fallback strong {
+      font-size: 1.12rem;
+      margin-top: 4px;
+    }
+
+    .tag-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(7, 17, 31, 0.8);
+      border: 1px solid var(--border);
+    }
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(7, 17, 31, 0.82);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .fav-btn.active {
+      color: #f59e0b;
+      border-color: #f59e0b;
+    }
+
+    .tour-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .tour-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .tour-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .tour-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .tour-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .price-box strong {
+      display: block;
+      font-size: 1.12rem;
+      color: #fde68a;
+    }
+    .price-box small {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Builder & Booking */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .summary-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 12px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fde68a;
+    }
+    .channel-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+    }
+    .btn-tg {
+      background: #0284c7;
+      color: #fff;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #bae6fd;
+      min-height: 20px;
+    }
+
+    /* Contacts & Footer */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .contact-card small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 20, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(640px, 100%);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .modal-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: #102a4c;
+    }
+    .modal-body { padding: 20px; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .builder-grid { grid-template-columns: 1fr; }
+      .tours-grid { grid-template-columns: repeat(2, 1fr); }
+      .filters-bar { grid-template-columns: 1fr 1fr; }
+      .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .tours-grid, .form-grid, .contacts-grid, .channel-btns { grid-template-columns: 1fr; }
+      .filters-bar { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+    @media (max-width: 420px) {
+      .clock-date-part { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">NF</span>
+        <span>NilyFly</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#catalog" data-i18n="navCatalog">Направления (39)</a>
+        <a href="#builder" data-i18n="navBuilder">Конструктор тура</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+      </nav>
+
+      <div class="controls">
+        <div class="clock-pill" id="dushanbeClockPill" title="Asia/Dushanbe (UTC+5)">
+          <span class="clock-dot"></span>
+          <span id="dushanbeClockLabel">Душанбе:</span>
+          <strong id="dushanbeClockTime">--:--:--</strong>
+          <span class="clock-date-part" id="dushanbeClockDate"></span>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Language">
+          <button class="pill-btn active" data-lang="ru">RU</button>
+          <button class="pill-btn" data-lang="en">EN</button>
+          <button class="pill-btn" data-lang="tj">TJ</button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Currency">
+          <button class="pill-btn active" data-curr="TJS">TJS</button>
+          <button class="pill-btn" data-curr="USD">USD</button>
+        </div>
+
+        <button class="fav-toggle-btn" id="favFilterBtn" type="button">
+          <span>★</span>
+          <span data-i18n="favBtn">Избранное</span>
+          (<span id="favCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="heroEyebrow">Вылеты и маршруты из Душанбе • 39 направлений</div>
+          <h1 data-i18n="heroTitle">Откройте Памир, Центральную Азию и мир вместе с NilyFly</h1>
+          <p data-i18n="heroSubtitle">
+            Авторские маршруты по Таджикистану и зарубежные туры с прозрачной стоимостью в сомони и долларах США, поддержкой 24/7 и быстрым оформлением в WhatsApp или Telegram.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn-primary" data-i18n="heroCtaCatalog">Выбрать направление</a>
+            <a href="#builder" class="btn-secondary" data-i18n="heroCtaBuilder">Рассчитать свой тур</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>39</strong>
+              <span data-i18n="statDestinations">Проверенных направлений</span>
+            </div>
+            <div class="stat-box">
+              <strong>24/7</strong>
+              <span data-i18n="statSupport">Поддержка из Душанбе</span>
+            </div>
+            <div class="stat-box">
+              <strong>TJS / USD</strong>
+              <span data-i18n="statCurrency">Авто-курс с резервом</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img
+            id="heroImage"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Pamir_Highway_-_Tajikistan.jpg?width=1600"
+            alt="Памирский тракт, Таджикистан"
+            fetchpriority="high"
+          />
+          <div class="hero-card-caption">
+            <strong data-i18n="heroCardTitle">Памирский тракт и высокогорные озёра</strong>
+            <div style="font-size:0.86rem;color:var(--muted);margin-top:4px;" data-i18n="heroCardDesc">
+              Индивидуальные джип-туры, проверенные гиды и проживание в гостевых домах.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="catalogTitle">Каталог направлений (39)</h2>
+            <p style="color:var(--muted);font-size:0.94rem;" data-i18n="catalogSub">
+              Выберите готовый тур или отправьте параметры в онлайн-конструктор для точного расчёта.
+            </p>
+          </div>
+          <div class="rate-banner" id="currencyRateHint">
+            <span data-i18n="rateLabel">Курс расчёта:</span>
+            <strong id="rateValueText">1 USD = 10.70 TJS</strong>
+            <span id="rateSourceText">(загрузка...)</span>
+          </div>
+        </div>
+
+        <div class="filters-bar">
+          <input id="searchInput" class="input" type="search" placeholder="Поиск по стране, городу или названию..." />
+          <select id="regionFilter" class="select">
+            <option value="all">Все регионы</option>
+            <option value="tajikistan">Таджикистан</option>
+            <option value="central-asia">Центральная Азия</option>
+            <option value="middle-east">Ближний Восток</option>
+            <option value="europe">Европа</option>
+            <option value="asia">Азия и острова</option>
+          </select>
+          <select id="sortSelect" class="select">
+            <option value="default">Сортировка: рекомендуемые</option>
+            <option value="price-asc">Цена: сначала дешевле</option>
+            <option value="price-desc">Цена: сначала дороже</option>
+            <option value="days-asc">Длительность: короче</option>
+          </select>
+          <button id="resetFiltersBtn" class="btn-secondary" type="button" data-i18n="resetBtn">Сбросить</button>
+        </div>
+
+        <div class="tours-grid" id="toursGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="builder">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="builderTitle">Онлайн-конструктор и заявка на тур</h2>
+            <p style="color:var(--muted);font-size:0.94rem;" data-i18n="builderSub">
+              Мгновенный расчёт стоимости для вашей группы и отправка готовой заявки менеджеру NilyFly.
+            </p>
+          </div>
+        </div>
+
+        <div class="builder-grid">
+          <form class="panel" id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="tourSelect" data-i18n="lblTour">Направление</label>
+                <select id="tourSelect" class="select"></select>
+              </div>
+
+              <div class="field">
+                <label for="departureDate" data-i18n="lblDate">Дата вылета / старта</label>
+                <input id="departureDate" class="input" type="date" required />
+              </div>
+
+              <div class="field">
+                <label for="nightsInput" data-i18n="lblNights">Количество ночей</label>
+                <input id="nightsInput" class="input" type="number" min="1" max="30" value="5" required />
+              </div>
+
+              <div class="field">
+                <label for="adultsInput" data-i18n="lblAdults">Взрослые</label>
+                <input id="adultsInput" class="input" type="number" min="1" max="20" value="2" required />
+              </div>
+
+              <div class="field">
+                <label for="childrenInput" data-i18n="lblChildren">Дети (скидка 30%)</label>
+                <input id="childrenInput" class="input" type="number" min="0" max="15" value="0" />
+              </div>
+
+              <div class="field">
+                <label for="tierSelect" data-i18n="lblTier">Класс размещения</label>
+                <select id="tierSelect" class="select">
+                  <option value="1">Standard (3★ / гостевые дома)</option>
+                  <option value="1.25">Comfort (4★ + трансфер)</option>
+                  <option value="1.6">Premium (5★ / VIP-сопровождение)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="clientName" data-i18n="lblName">Ваше имя</label>
+                <input id="clientName" class="input" type="text" placeholder="Например: Осим" required />
+              </div>
+
+              <div class="field full">
+                <label for="clientPhone" data-i18n="lblPhone">Телефон / WhatsApp / Telegram</label>
+                <input id="clientPhone" class="input" type="tel" placeholder="+992 ..." required />
+              </div>
+
+              <div class="field full">
+                <label for="clientNotes" data-i18n="lblNotes">Пожелания к маршруту</label>
+                <textarea id="clientNotes" class="textarea" rows="3" placeholder="Виза, страховка, вылет из Душанбе, семейный формат..."></textarea>
+              </div>
+            </div>
+          </form>
+
+          <div class="panel">
+            <h3 style="margin-bottom:12px;" data-i18n="summaryHeading">Предварительный расчёт</h3>
+            <div class="summary-box">
+              <div class="summary-row"><span data-i18n="sumRoute">Маршрут:</span><strong id="sumTourName">—</strong></div>
+              <div class="summary-row"><span data-i18n="sumTravelers">Туристы:</span><span id="sumTravelersVal">2 взр.</span></div>
+              <div class="summary-row"><span data-i18n="sumNights">Длительность:</span><span id="sumNightsVal">5 ночей</span></div>
+              <div class="summary-row"><span data-i18n="sumRate">Актуальный курс:</span><span id="sumRateVal">1 USD = 10.70 TJS</span></div>
+              <div class="summary-total">
+                <span data-i18n="sumTotal">Итого ориентировочно:</span>
+                <span id="sumTotalPrice">—</span>
+              </div>
+              <div style="text-align:right;font-size:0.82rem;color:var(--muted);margin-top:4px;" id="sumAltPrice"></div>
+            </div>
+
+            <div class="channel-btns">
+              <button type="button" class="btn-wa" id="sendWhatsAppBtn">Отправить в WhatsApp</button>
+              <button type="button" class="btn-tg" id="sendTelegramBtn">Отправить в Telegram</button>
+            </div>
+            <div class="status-msg" id="bookingStatus"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="contactsTitle">Контакты NilyFly в Душанбе</h2>
+        </div>
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <small>WhatsApp / Телефон</small>
+            <a href="https://wa.me/992990901052" target="_blank" rel="noopener noreferrer"><strong>+992 99 090 10 52</strong></a>
+          </div>
+          <div class="contact-card">
+            <small>Telegram</small>
+            <a href="https://t.me/os1mjane" target="_blank" rel="noopener noreferrer"><strong>@os1mjane</strong></a>
+          </div>
+          <div class="contact-card">
+            <small>Instagram</small>
+            <a href="https://instagram.com/nilyfly.tj" target="_blank" rel="noopener noreferrer"><strong>@nilyfly.tj</strong></a>
+          </div>
+          <div class="contact-card">
+            <small>Время в офисе (Душанбе, UTC+5)</small>
+            <strong id="contactDushanbeTime">--:--:--</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <span>© 2026 NilyFly Travel Agency • Душанбе, Таджикистан</span>
+      <span>WhatsApp: +992990901052 • Telegram: @os1mjane • Instagram: @nilyfly.tj</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="tourModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <img id="modalImg" class="modal-img" src="" alt="" />
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+          <h3 id="modalTitle"></h3>
+          <button type="button" id="closeModalBtn" class="btn-secondary btn-sm">✕</button>
+        </div>
+        <p id="modalMeta" style="color:var(--accent);font-size:0.88rem;margin-bottom:10px;"></p>
+        <p id="modalDesc" style="color:var(--muted);margin-bottom:16px;"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong id="modalPrice" style="font-size:1.25rem;color:#fde68a;"></strong>
+            <div id="modalAltPrice" style="font-size:0.82rem;color:var(--muted);"></div>
+          </div>
+          <button type="button" id="modalSelectBtn" class="btn-primary">Выбрать в конструкторе</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      contacts: {
+        whatsappNumber: '992990901052',
+        whatsappDisplay: '+992990901052',
+        telegramHandle: 'os1mjane',
+        instagramHandle: 'nilyfly.tj'
+      },
+      timezone: 'Asia/Dushanbe',
+      fx: {
+        endpoint: 'https://open.er-api.com/v6/latest/USD',
+        fallbackRate: 10.70,
+        cacheTtlMs: 24 * 60 * 60 * 1000,
+        timeoutMs: 6000,
+        storageRateKey: 'nilyfly_fx_rate_v1',
+        storageTimeKey: 'nilyfly_fx_updated_at_v1'
+      },
+      storageFavKey: 'nilyfly_favorites_v1'
+    };
+
+    const IMG = (fileName, width = 900) =>
+      `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}?width=${width}`;
+
+    // 39 уникальных направлений (каждое имеет индивидуальное внешнее изображение)
+    const TOURS = [
+      { id: 'pamir-highway', region: 'tajikistan', days: 7, baseUsd: 690, title: { ru: 'Памирский тракт M41', en: 'Pamir Highway M41', tj: 'Роҳи Помир M41' }, country: 'Таджикистан', desc: { ru: 'Джип-экспедиция из Душанбе через Хорог, Мургаб и перевалы Крыши Мира.', en: '4x4 expedition from Dushanbe via Khorog, Murghab and Roof of the World passes.', tj: 'Сафари ҷип аз Душанбе тавассути Хоруғ ва Мурғоб.' }, image: IMG('Pamir Mountains.jpg') },
+      { id: 'iskanderkul', region: 'tajikistan', days: 2, baseUsd: 145, title: { ru: 'Озеро Искандеркуль и Фанские горы', en: 'Iskanderkul Lake & Fann Mountains', tj: 'Кӯли Искандаркӯл ва кӯҳҳои Фон' }, country: 'Таджикистан', desc: { ru: 'Бирюзовое горное озеро, водопад Фанская Ниагара и Змеиное озеро.', en: 'Turquoise alpine lake, Fann Niagara waterfall and Snake Lake.', tj: 'Кӯли фирӯзаранг ва шаршараи Ниагараи Фон.' }, image: IMG('Iskanderkul.jpg') },
+      { id: 'seven-lakes', region: 'tajikistan', days: 3, baseUsd: 220, title: { ru: 'Семь озёр (Хафткуль)', en: 'Seven Lakes (Haftkul)', tj: 'Ҳафткӯл' }, country: 'Таджикистан', desc: { ru: 'Каскад из семи разноцветных озёр в ущелье Шинг близ Пенджикента.', en: 'Cascade of seven color-shifting lakes in Shing Gorge near Panjakent.', tj: 'Ҳафт кӯли рангоранг дар дараи Шинг.' }, image: IMG('Kulikalon Lake and Fann Mountains.jpg') },
+      { id: 'wakhan-valley', region: 'tajikistan', days: 6, baseUsd: 640, title: { ru: 'Ваханский коридор и крепость Ямчун', en: 'Wakhan Corridor & Yamchun Fortress', tj: 'Водии Вахон ва қалъаи Ямчун' }, country: 'Таджикистан', desc: { ru: 'Древние крепости, горячие источники Биби-Фатима и виды на Гиндукуш.', en: 'Ancient fortresses, Bibi Fatima hot springs and Hindu Kush panoramas.', tj: 'Қалъаҳои қадима ва чашмаҳои гарми Бибӣ Фотима.' }, image: IMG('Wakhan, Tajikistan (30187116688).jpg') },
+      { id: 'dushanbe-hisor', region: 'tajikistan', days: 2, baseUsd: 130, title: { ru: 'Душанбе и Гиссарская крепость', en: 'Dushanbe & Hisor Fortress', tj: 'Душанбе ва Қалъаи Ҳисор' }, country: 'Таджикистан', desc: { ru: 'Обзорная экскурсия по столице, парк Рудаки, Наврузгох и древний Гиссар.', en: 'Capital city tour, Rudaki Park, Navruzgoh and ancient Hisor Fortress.', tj: 'Сайри пойтахт, боғи Рӯдакӣ ва Қалъаи Ҳисор.' }, image: IMG('Hissar Fortress, Dushanbe, Tajikistan (41961947870).jpg') },
+      { id: 'khujand-sughd', region: 'tajikistan', days: 3, baseUsd: 210, title: { ru: 'Худжанд и Кайраккумское море', en: 'Khujand & Kayrakkum Reservoir', tj: 'Хуҷанд ва Баҳри Тоҷик' }, country: 'Таджикистан', desc: { ru: 'Крепость Худжанда, рынок Панджшанбе, дворец Арбоб и отдых на побережье.', en: 'Khujand Fortress, Panjshanbe Bazaar, Arbob Palace and lakeside relaxation.', tj: 'Қалъаи Хуҷанд, бозори Панҷшанбе ва қасри Арбоб.' }, image: IMG('Khujand Banner Fortress and Mughul Mountains.jpg') },
+      { id: 'sarazm-panjakent', region: 'tajikistan', days: 2, baseUsd: 165, title: { ru: 'Древний Саразм и Пенджикент', en: 'Ancient Sarazm & Panjakent', tj: 'Саразми қадим ва Панҷакент' }, country: 'Таджикистан', desc: { ru: 'Памятник ЮНЕСКО возрастом 5500 лет и музей Рудаки.', en: '5,500-year-old UNESCO heritage site and Rudaki Museum.', tj: 'Ёдгории 5500-солаи ЮНЕСКО ва осорхонаи Рӯдакӣ.' }, image: IMG('Sarazm,Dushanbe1.jpg') },
+      { id: 'varzob-gorge', region: 'tajikistan', days: 2, baseUsd: 120, title: 'Варзобское ущелье и Гусгарф', country: 'Таджикистан', desc: { ru: 'Уикенд в горах рядом с Душанбе, треккинг к водопаду Гусгарф и отдых у реки.', en: 'Mountain weekend near Dushanbe, Gusgarf waterfall trek and riverside stay.', tj: 'Истироҳат дар дараи Варзоб ва шаршараи Гусгарф.' }, image: IMG('A view of Dushanbe, Tajikistan.jpg') },
+
+      { id: 'samarkand', region: 'central-asia', days: 3, baseUsd: 260, title: { ru: 'Самарканд — сердце Шёлкового пути', en: 'Samarkand — Heart of Silk Road', tj: 'Самарқанд — қалби Роҳи Абрешим' }, country: 'Узбекистан', desc: { ru: 'Площадь Регистан, Гур-Эмир, Шахи-Зинда и скоростной поезд Афросиаб.', en: 'Registan Square, Gur-e-Amir, Shah-i-Zinda and Afrosiyob high-speed train.', tj: 'Майдони Регистон, Гӯри Амир ва Шоҳи Зинда.' }, image: IMG('Registan 01.jpg') },
+      { id: 'bukhara', region: 'central-asia', days: 3, baseUsd: 275, title: { ru: 'Священная Бухара', en: 'Sacred Bukhara', tj: 'Бухорои Шариф' }, country: 'Узбекистан', desc: { ru: 'Ансамбль Пои-Калян, крепость Арк, Ляби-Хауз и восточные купола.', en: 'Poi Kalyan complex, Ark Fortress, Lyabi-Hauz and trading domes.', tj: 'Маҷмааи Пои Калон, Арк ва Лаби Ҳавз.' }, image: IMG('Bukhara, Uzbekistan 74 (104).jpg') },
+      { id: 'khiva', region: 'central-asia', days: 4, baseUsd: 340, title: { ru: 'Хива — музей под открытым небом', en: 'Khiva — Open-Air Museum', tj: 'Хева — осорхонаи зери осмони кушод' }, country: 'Узбекистан', desc: { ru: 'Внутренний город Ичан-Кала, минарет Кальта-Минор и дворцы Хорезма.', en: 'Ichan Kala inner city, Kalta Minor minaret and Khorezm palaces.', tj: 'Ичан-Қалъа ва манораи Калта-Минор.' }, image: IMG('Bukhara Street, Khiva (480891).jpg') },
+      { id: 'almaty', region: 'central-asia', days: 4, baseUsd: 390, title: { ru: 'Алматы, Медеу и Чарынский каньон', en: 'Almaty, Medeu & Charyn Canyon', tj: 'Алмаато, Медеу ва дараи Чарин' }, country: 'Казахстан', desc: { ru: 'Шымбулак, Большое Алматинское озеро и Долина замков Чарына.', en: 'Shymbulak, Big Almaty Lake and Valley of Castles.', tj: 'Шимбулоқ, кӯли калони Алмаато ва Чарин.' }, image: IMG('Issyk lake. Almaty.jpg') },
+      { id: 'issyk-kul', region: 'central-asia', days: 5, baseUsd: 410, title: { ru: 'Иссык-Куль и ущелье Сказка', en: 'Issyk-Kul & Skazka Canyon', tj: 'Иссиқкӯл ва дараи Афсона' }, country: 'Кыргызстан', desc: { ru: 'Горное озеро, каньон Сказка, Джети-Огуз и этно-юрты.', en: 'Alpine lake, Fairy Tale Canyon, Jeti-Oguz and yurt camps.', tj: 'Кӯли кӯҳӣ, дараи Афсона ва Ҷетӣ-Оғуз.' }, image: IMG('Lake Issyk-Kul, Kyrgyzstan.jpg') },
+
+      { id: 'dubai', region: 'middle-east', days: 5, baseUsd: 780, title: { ru: 'Дубай: небоскрёбы и сафари', en: 'Dubai: Skylines & Desert Safari', tj: 'Дубай: осмонбӯсҳо ва сафари' }, country: 'ОАЭ', desc: { ru: 'Бурдж-Халифа, Dubai Marina, пустынное сафари и пляжи Персидского залива.', en: 'Burj Khalifa, Dubai Marina, desert safari and Arabian Gulf beaches.', tj: 'Бурҷ Халифа, Dubai Marina ва сафари дар биёбон.' }, image: IMG('Burj Khalifa (worlds tallest building) and the Dubai skyline (25781049892).jpg') },
+      { id: 'abu-dhabi', region: 'middle-east', days: 5, baseUsd: 760, title: { ru: 'Абу-Даби и остров Яс', en: 'Abu Dhabi & Yas Island', tj: 'Абу-Дабӣ ва ҷазираи Яс' }, country: 'ОАЭ', desc: { ru: 'Мечеть шейха Зайда, Лувр Абу-Даби и парки развлечений Yas Island.', en: 'Sheikh Zayed Grand Mosque, Louvre Abu Dhabi and Yas Island parks.', tj: 'Масҷиди Шайх Зоид ва Луври Абу-Дабӣ.' }, image: IMG('Burj Khalifa (16260269606).jpg') },
+      { id: 'doha', region: 'middle-east', days: 5, baseUsd: 740, title: { ru: 'Доха — жемчужина Катара', en: 'Doha — Pearl of Qatar', tj: 'Доҳа — марвориди Қатар' }, country: 'Катар', desc: { ru: 'Набережная Корниш, рынок Сук-Вакиф, Национальный музей и внутреннее море.', en: 'Corniche promenade, Souq Waqif, National Museum and Inland Sea.', tj: 'Корниш, бозори Суқ-Воқиф ва осорхонаи миллӣ.' }, image: IMG('Al Qubaib Mosque, Doha - night (2023) - img 02.jpg') },
+      { id: 'muscat', region: 'middle-east', days: 5, baseUsd: 820, title: { ru: 'Маскат и фьорды Омана', en: 'Muscat & Oman Fjords', tj: 'Маскат ва фйордҳои Уммон' }, country: 'Оман', desc: { ru: 'Мечеть султана Кабуса, Вади-Шаб и бирюзовые бухты Оманского залива.', en: 'Sultan Qaboos Mosque, Wadi Shab and turquoise coves.', tj: 'Масҷиди Султон Қобус ва Водӣ-Шаб.' }, image: IMG('Doha Al Qubaib Mosque Exterior Courtyard Minaret.jpg') },
+      { id: 'petra-jordan', region: 'middle-east', days: 6, baseUsd: 890, title: { ru: 'Петра, Вади-Рам и Мёртвое море', en: 'Petra, Wadi Rum & Dead Sea', tj: 'Петра, Водӣ-Рам ва Баҳри Мурда' }, country: 'Иордания', desc: { ru: 'Скальный город Петра, ночь в марсианской пустыне Вади-Рам и спа.', en: 'Rock-carved Petra, Wadi Rum desert camp and Dead Sea spa.', tj: 'Шаҳри сангии Петра ва биёбони Водӣ-Рам.' }, image: IMG('Petra - 222.jpg') },
+      { id: 'sharm-el-sheikh', region: 'middle-east', days: 7, baseUsd: 690, title: { ru: 'Шарм-эль-Шейх All Inclusive', en: 'Sharm El Sheikh All Inclusive', tj: 'Шарм-эл-Шайх All Inclusive' }, country: 'Египет', desc: { ru: 'Коралловые рифы Красного моря, Рас-Мохаммед и отели 5★.', en: 'Red Sea coral reefs, Ras Mohammed and 5★ resorts.', tj: 'Рифҳои марҷонии Баҳри Сурх ва меҳмонхонаҳои 5★.' }, image: IMG('Petra Qasr al-Bint Temple 2175.jpg') },
+      { id: 'istanbul', region: 'middle-east', days: 5, baseUsd: 560, title: { ru: 'Стамбул: два континента', en: 'Istanbul: Two Continents', tj: 'Истанбул: ду қитъа' }, country: 'Турция', desc: { ru: 'Айя-София, Голубая мечеть, круиз по Босфору и колоритный Каракёй.', en: 'Hagia Sophia, Blue Mosque, Bosphorus cruise and Karakoy.', tj: 'Айя-София, Масҷиди Кабуд ва сайри Босфор.' }, image: IMG('Bosphorus.jpg') },
+      { id: 'antalya', region: 'middle-east', days: 7, baseUsd: 650, title: { ru: 'Анталья и побережье Белека', en: 'Antalya & Belek Coast', tj: 'Анталия ва соҳили Белек' }, country: 'Турция', desc: { ru: 'Семейный отдых Ultra All Inclusive, старый город Калеичи и водопады.', en: 'Family Ultra All Inclusive resorts, Kaleici old town and waterfalls.', tj: 'Истироҳати оилавӣ ва шаҳри қадимаи Калеичи.' }, image: IMG('Bosphorus Istanbul 2007.jpg') },
+
+      { id: 'tbilisi', region: 'europe', days: 5, baseUsd: 490, title: { ru: 'Тбилиси, Мцхета и Казбеги', en: 'Tbilisi, Mtskheta & Kazbegi', tj: 'Тбилиси, Мтсхета ва Казбеги' }, country: 'Грузия', desc: { ru: 'Старый Тбилиси, серные бани, Военно-Грузинская дорога и Гергети.', en: 'Old Tbilisi, sulfur baths, Georgian Military Highway and Gergeti.', tj: 'Тбилисии қадим, Мтсхета ва кӯҳи Казбеги.' }, image: IMG('St. Peter and St. Paul\'s Church, Tbilisi, Georgia.jpg') },
+      { id: 'baku', region: 'europe', days: 4, baseUsd: 440, title: { ru: 'Баку — город огней Каспия', en: 'Baku — Caspian City of Winds', tj: 'Боку — шаҳри оташҳои Каспий' }, country: 'Азербайджан', desc: { ru: 'Ичери-Шехер, Пламенные башни, центр Гейдара Алиева и Приморский бульвар.', en: 'Icherisheher, Flame Towers, Heydar Aliyev Center and Boulevard.', tj: 'Ичери-Шехер, Бурҷҳои Оташин ва соҳили Каспий.' }, image: IMG('Panoram of Baku.jpg') },
+      { id: 'moscow', region: 'europe', days: 4, baseUsd: 470, title: { ru: 'Москва: классика и мегаполис', en: 'Moscow: Classics & Metropolis', tj: 'Маскав: классика ва мегаполис' }, country: 'Россия', desc: { ru: 'Красная площадь, Зарядье, Москва-Сити и панорамные круизы по Москве-реке.', en: 'Red Square, Zaryadye Park, Moscow City and river cruises.', tj: 'Майдони Сурх, Зарядье ва Москва-Сити.' }, image: IMG('Moscow Kremlin.jpg') },
+      { id: 'spb', region: 'europe', days: 5, baseUsd: 520, title: { ru: 'Санкт-Петербург и Петергоф', en: 'Saint Petersburg & Peterhof', tj: 'Санкт-Петербург ва Петергоф' }, country: 'Россия', desc: { ru: 'Эрмитаж, разводные мосты, фонтаны Петергофа и белые ночи.', en: 'Hermitage, drawbridges, Peterhof fountains and White Nights.', tj: 'Эрмитаж, пулҳои кушодашаванда ва Петергоф.' }, image: IMG('Tower on Red Triangle building (Saint Petersburg).jpg') },
+      { id: 'paris', region: 'europe', days: 6, baseUsd: 1290, title: { ru: 'Париж и замки Луары', en: 'Paris & Loire Castles', tj: 'Париж ва қасрҳои Луара' }, country: 'Франция', desc: { ru: 'Эйфелева башня, Лувр, Монмартр и прогулка по Сене.', en: 'Eiffel Tower, Louvre, Montmartre and Seine river cruise.', tj: 'Бурҷи Эйфел, Лувр ва сайри дарёи Сена.' }, image: IMG('Eiffel Tower.jpg') },
+      { id: 'rome', region: 'europe', days: 6, baseUsd: 1240, title: { ru: 'Рим, Ватикан и Флоренция', en: 'Rome, Vatican & Florence', tj: 'Рим, Ватикан ва Флоренсия' }, country: 'Италия', desc: { ru: 'Колизей, фонтан Треви, музеи Ватикана и тосканская архитектура.', en: 'Colosseum, Trevi Fountain, Vatican Museums and Tuscany.', tj: 'Колизей, фаввораи Треви ва Ватикан.' }, image: IMG('Colosseum.jpg') },
+      { id: 'barcelona', region: 'europe', days: 6, baseUsd: 1190, title: { ru: 'Барселона и побережье Коста-Брава', en: 'Barcelona & Costa Brava', tj: 'Барселона ва соҳили Коста-Брава' }, country: 'Испания', desc: { ru: 'Саграда Фамилия, парк Гуэль, Готический квартал и Средиземное море.', en: 'Sagrada Familia, Park Guell, Gothic Quarter and Mediterranean beaches.', tj: 'Саграда Фамилия, боғи Гуэл ва Баҳри Миёназамин.' }, image: IMG('Sagrada Familia.JPG') },
+      { id: 'swiss-alps', region: 'europe', days: 6, baseUsd: 1590, title: { ru: 'Швейцарские Альпы и Церматт', en: 'Swiss Alps & Zermatt', tj: 'Кӯҳҳои Алпи Швейтсария' }, country: 'Швейцария', desc: { ru: 'Панорамный экспресс, пик Маттерхорн, Люцерн и горные озёра.', en: 'Glacier Express, Matterhorn peak, Lucerne and alpine lakes.', tj: 'Қуллаи Маттерхорн, Люсерн ва кӯлҳои Алп.' }, image: IMG('2007 Matterhorn.jpg') },
+      { id: 'prague', region: 'europe', days: 5, baseUsd: 980, title: { ru: 'Прага и Карловы Вары', en: 'Prague & Karlovy Vary', tj: 'Прага ва Карлови Вари' }, country: 'Чехия', desc: { ru: 'Карлов мост, Пражский Град, Староместская площадь и термальные источники.', en: 'Charles Bridge, Prague Castle, Old Town Square and thermal springs.', tj: 'Пули Карл, Қалъаи Прага ва Карлови Вари.' }, image: IMG('Old Town Bridge Tower, Charles Bridge, Prague.jpg') },
+      { id: 'hallstatt-vienna', region: 'europe', days: 6, baseUsd: 1180, title: { ru: 'Вена и альпийский Гальштат', en: 'Vienna & Alpine Hallstatt', tj: 'Вена ва Галштат' }, country: 'Австрия', desc: { ru: 'Имперская Вена, опера, озеро Гальштат и панорама Дахштайн.', en: 'Imperial Vienna, Opera, Lake Hallstatt and Dachstein panorama.', tj: 'Вена ва кӯли зебои Галштат.' }, image: IMG('Hallstatt 1.jpg') },
+      { id: 'amsterdam', region: 'europe', days: 5, baseUsd: 1150, title: { ru: 'Амстердам и каналы Голландии', en: 'Amsterdam & Dutch Canals', tj: 'Амстердам ва каналҳои Ҳолланд' }, country: 'Нидерланды', desc: { ru: 'Круиз по каналам, музей Ван Гога, Заансе-Сханс и ветряные мельницы.', en: 'Canal cruise, Van Gogh Museum, Zaanse Schans and windmills.', tj: 'Сайри каналҳо, осорхонаи Ван Гог ва осиёбҳо.' }, image: IMG('Amsterdam - Canal, Bridge and Bike.jpg') },
+      { id: 'bavaria', region: 'europe', days: 5, baseUsd: 1120, title: { ru: 'Мюнхен и замок Нойшванштайн', en: 'Munich & Neuschwanstein Castle', tj: 'Мюнхен ва қасри Нойшванштайн' }, country: 'Германия', desc: { ru: 'Сказочный замок в Баварских Альпах, Мариенплац и озеро Кёнигсзе.', en: 'Fairytale castle in Bavarian Alps, Marienplatz and Konigssee.', tj: 'Қасри афсонавӣ дар кӯҳҳои Алпи Бавария.' }, image: IMG('Castle Neuschwanstein.jpg') },
+
+      { id: 'maldives', region: 'asia', days: 7, baseUsd: 1490, title: { ru: 'Мальдивы: виллы над океаном', en: 'Maldives: Overwater Villas', tj: 'Малдив: виллаҳо болои уқёнус' }, country: 'Мальдивы', desc: { ru: 'Белоснежные атоллы, снорклинг с мантами и трансфер на гидросамолёте.', en: 'White-sand atolls, manta snorkeling and seaplane transfer.', tj: 'Ҷазираҳои сафед, шиноварӣ ва уқёнуси Ҳинд.' }, image: IMG('Maldives-Vakarufalhi.JPG') },
+      { id: 'bali', region: 'asia', days: 8, baseUsd: 1140, title: { ru: 'Бали: Убуд и океан Улувату', en: 'Bali: Ubud & Uluwatu Ocean', tj: 'Бали: Убуд ва уқёнуси Улувату' }, country: 'Индонезия', desc: { ru: 'Рисовые террасы Тегаллаланг, храм Улувату на скале и пляжи Нуса-Дуа.', en: 'Tegallalang rice terraces, Uluwatu cliff temple and Nusa Dua beaches.', tj: 'Майдонҳои шолии Убуд ва маъбади Улувату.' }, image: IMG('Bali – Uluwatu Sunset Temple (2688013935).jpg') },
+      { id: 'vietnam-halong', region: 'asia', days: 7, baseUsd: 920, title: { ru: 'Вьетнам: бухта Халонг и Дананг', en: 'Vietnam: Ha Long Bay & Da Nang', tj: 'Ветнам: халиҷи Халонг ва Дананг' }, country: 'Вьетнам', desc: { ru: 'Круиз среди карстовых островов Халонга, Золотой мост и Хойан.', en: 'Karst island cruise in Ha Long, Golden Bridge and Hoi An.', tj: 'Киштиронӣ дар Халонг ва Пули Тиллоӣ.' }, image: IMG('Ha Long Bay, Vietnam, Islands.jpg') },
+      { id: 'kuala-lumpur', region: 'asia', days: 6, baseUsd: 890, title: { ru: 'Куала-Лумпур и остров Лангкави', en: 'Kuala Lumpur & Langkawi', tj: 'Куала-Лумпур ва Лангкави' }, country: 'Малайзия', desc: { ru: 'Башни Петронас, пещеры Бату и тропические пляжи Лангкави.', en: 'Petronas Towers, Batu Caves and tropical Langkawi beaches.', tj: 'Бурҷҳои Петронас, ғорҳои Бату ва Лангкави.' }, image: IMG('Petronas Panorama II.jpg') },
+      { id: 'tokyo-fuji', region: 'asia', days: 7, baseUsd: 1620, title: { ru: 'Токио, Киото и гора Фудзи', en: 'Tokyo, Kyoto & Mount Fuji', tj: 'Токио, Киото ва кӯҳи Фудзи' }, country: 'Япония', desc: { ru: 'Синкансэн, храмы Киото, футуристичный Сибуя и виды на Фудзияму.', en: 'Shinkansen bullet train, Kyoto temples, Shibuya and Mount Fuji.', tj: 'Қатораи тезгард, маъбадҳои Киото ва Фудзи.' }, image: IMG('Mount Fuji.jpg') },
+      { id: 'seoul', region: 'asia', days: 6, baseUsd: 1180, title: { ru: 'Сеул: дворцы и K-Culture', en: 'Seoul: Palaces & K-Culture', tj: 'Сеул: қасрҳо ва фарҳанги муосир' }, country: 'Южная Корея', desc: { ru: 'Дворец Кёнбоккун, башня Намсан, Мёндон и деревня Букчон.', en: 'Gyeongbokgung Palace, Namsan Tower, Myeongdong and Bukchon.', tj: 'Қасри Кёнбоккун ва бурҷи Намсан.' }, image: IMG('경복궁／景福宮 Gyeongbokgung (53635526810).jpg') },
+      { id: 'beijing-wall', region: 'asia', days: 6, baseUsd: 840, title: { ru: 'Пекин и Великая Китайская стена', en: 'Beijing & Great Wall of China', tj: 'Пекин ва Девори Бузурги Чин' }, country: 'Китай', desc: { ru: 'Участок Мутяньюй, Запретный город, Храм Неба и современные кварталы.', en: 'Mutianyu Great Wall, Forbidden City, Temple of Heaven.', tj: 'Девори Бузурги Чин ва Шаҳри Мамнӯъ.' }, image: IMG('Great Wall, China.JPG') },
+      { id: 'agra-taj', region: 'asia', days: 6, baseUsd: 790, title: { ru: 'Золотой треугольник Индии и Тадж-Махал', en: 'India Golden Triangle & Taj Mahal', tj: 'Секунҷаи тиллоии Ҳинд ва Тоҷ-Маҳал' }, country: 'Индия', desc: { ru: 'Дели, рассвет у Тадж-Махала в Агре и розовый город Джайпур.', en: 'Delhi, sunrise at Taj Mahal in Agra and Pink City Jaipur.', tj: 'Деҳлӣ, Тоҷ-Маҳал дар Агра ва Ҷайпур.' }, image: IMG('Taj Mahal.jpg') }
+    ].slice(0, 39);
+
+    const I18N = {
+      ru: {
+        navCatalog: 'Направления (39)',
+        navBuilder: 'Конструктор тура',
+        navContacts: 'Контакты',
+        clockLabel: 'Душанбе:',
+        favBtn: 'Избранное',
+        heroEyebrow: 'Вылеты и маршруты из Душанбе • 39 направлений',
+        heroTitle: 'Откройте Памир, Центральную Азию и мир вместе с NilyFly',
+        heroSubtitle: 'Авторские маршруты по Таджикистану и зарубежные туры с прозрачной стоимостью в сомони и долларах США, поддержкой 24/7 и быстрым оформлением в WhatsApp или Telegram.',
+        heroCtaCatalog: 'Выбрать направление',
+        heroCtaBuilder: 'Рассчитать свой тур',
+        statDestinations: 'Проверенных направлений',
+        statSupport: 'Поддержка из Душанбе',
+        statCurrency: 'Авто-курс с резервом',
+        heroCardTitle: 'Памирский тракт и высокогорные озёра',
+        heroCardDesc: 'Индивидуальные джип-туры, проверенные гиды и проживание в гостевых домах.',
+        catalogTitle: 'Каталог направлений (39)',
+        catalogSub: 'Выберите готовый тур или отправьте параметры в онлайн-конструктор для точного расчёта.',
+        rateLabel: 'Курс расчёта:',
+        resetBtn: 'Сбросить',
+        builderTitle: 'Онлайн-конструктор и заявка на тур',
+        builderSub: 'Мгновенный расчёт стоимости для вашей группы и отправка готовой заявки менеджеру NilyFly.',
+        lblTour: 'Направление',
+        lblDate: 'Дата вылета / старта',
+        lblNights: 'Количество ночей',
+        lblAdults: 'Взрослые',
+        lblChildren: 'Дети (скидка 30%)',
+        lblTier: 'Класс размещения',
+        lblName: 'Ваше имя',
+        lblPhone: 'Телефон / WhatsApp / Telegram',
+        lblNotes: 'Пожелания к маршруту',
+        summaryHeading: 'Предварительный расчёт',
+        sumRoute: 'Маршрут:',
+        sumTravelers: 'Туристы:',
+        sumNights: 'Длительность:',
+        sumRate: 'Актуальный курс:',
+        sumTotal: 'Итого ориентировочно:',
+        contactsTitle: 'Контакты NilyFly в Душанбе',
+        detailsBtn: 'Подробнее',
+        selectBtn: 'Выбрать',
+        daysWord: 'дн.',
+        perPerson: 'за чел.',
+        emptyCatalog: 'По вашему фильтру направлений не найдено. Нажмите «Сбросить».'
+      },
+      en: {
+        navCatalog: 'Destinations (39)',
+        navBuilder: 'Tour Builder',
+        navContacts: 'Contacts',
+        clockLabel: 'Dushanbe:',
+        favBtn: 'Saved',
+        heroEyebrow: 'Departures & routes from Dushanbe • 39 destinations',
+        heroTitle: 'Explore Pamir, Central Asia & the World with NilyFly',
+        heroSubtitle: 'Curated Tajikistan expeditions and international holidays with transparent pricing in TJS and USD, 24/7 support and instant WhatsApp or Telegram booking.',
+        heroCtaCatalog: 'Browse destinations',
+        heroCtaBuilder: 'Build custom tour',
+        statDestinations: 'Curated destinations',
+        statSupport: 'Support from Dushanbe',
+        statCurrency: 'Live FX with fallback',
+        heroCardTitle: 'Pamir Highway & High-Altitude Lakes',
+        heroCardDesc: 'Private 4x4 expeditions, trusted local guides and authentic guesthouses.',
+        catalogTitle: 'Destination Catalog (39)',
+        catalogSub: 'Pick a ready-made package or send parameters to the online tour calculator.',
+        rateLabel: 'Exchange rate:',
+        resetBtn: 'Reset',
+        builderTitle: 'Online Tour Builder & Inquiry',
+        builderSub: 'Instant group estimate and one-click submission to a NilyFly travel specialist.',
+        lblTour: 'Destination',
+        lblDate: 'Departure date',
+        lblNights: 'Nights',
+        lblAdults: 'Adults',
+        lblChildren: 'Children (30% off)',
+        lblTier: 'Accommodation tier',
+        lblName: 'Your name',
+        lblPhone: 'Phone / WhatsApp / Telegram',
+        lblNotes: 'Trip preferences',
+        summaryHeading: 'Estimated Quote',
+        sumRoute: 'Route:',
+        sumTravelers: 'Travelers:',
+        sumNights: 'Duration:',
+        sumRate: 'Applied rate:',
+        sumTotal: 'Estimated total:',
+        contactsTitle: 'NilyFly Contacts in Dushanbe',
+        detailsBtn: 'Details',
+        selectBtn: 'Select',
+        daysWord: 'days',
+        perPerson: 'per person',
+        emptyCatalog: 'No destinations match your filters. Click Reset.'
+      },
+      tj: {
+        navCatalog: 'Самтҳо (39)',
+        navBuilder: 'Конструктори сафар',
+        navContacts: 'Тамос',
+        clockLabel: 'Душанбе:',
+        favBtn: 'Дӯстдошта',
+        heroEyebrow: 'Парвозҳо ва хатсайрҳо аз Душанбе • 39 самт',
+        heroTitle: 'Помир, Осиёи Марказӣ ва ҷаҳонро бо NilyFly кашф кунед',
+        heroSubtitle: 'Сафарҳои муаллифӣ дар Тоҷикистон ва хориҷа бо нархгузории шаффоф ба сомонӣ ва доллар, дастгирии 24/7 ва фармоиши зуд тавассути WhatsApp ё Telegram.',
+        heroCtaCatalog: 'Интихоби самт',
+        heroCtaBuilder: 'Ҳисоби сафар',
+        statDestinations: 'Самтҳои санҷидашуда',
+        statSupport: 'Дастгирӣ аз Душанбе',
+        statCurrency: 'Қурби худкор бо захира',
+        heroCardTitle: 'Роҳи Помир ва кӯлҳои баландкӯҳ',
+        heroCardDesc: 'Сафарҳои инфиродӣ бо мошинҳои 4x4 ва роҳбаладони ботаҷриба.',
+        catalogTitle: 'Каталоги самтҳо (39)',
+        catalogSub: 'Сафари омодаро интихоб кунед ё дар конструктор нархи дақиқро ҳисоб намоед.',
+        rateLabel: 'Қурби ҳисоб:',
+        resetBtn: 'Тоза кардан',
+        builderTitle: 'Конструктори онлайн ва дархост',
+        builderSub: 'Ҳисоби фаврии арзиш барои гурӯҳи шумо ва ирсоли дархост ба NilyFly.',
+        lblTour: 'Самт',
+        lblDate: 'Санаи парвоз',
+        lblNights: 'Шумораи шабҳо',
+        lblAdults: 'Калонсолон',
+        lblChildren: 'Кӯдакон (30% тахфиф)',
+        lblTier: 'Сатҳи меҳмонхона',
+        lblName: 'Номи шумо',
+        lblPhone: 'Телефон / WhatsApp / Telegram',
+        lblNotes: 'Хоҳишҳои иловагӣ',
+        summaryHeading: 'Ҳисоби пешакӣ',
+        sumRoute: 'Хатсайр:',
+        sumTravelers: 'Сайёҳон:',
+        sumNights: 'Давомнокӣ:',
+        sumRate: 'Қурби ҷорӣ:',
+        sumTotal: 'Маблағи тахминӣ:',
+        contactsTitle: 'Тамос бо NilyFly дар Душанбе',
+        detailsBtn: 'Муфассал',
+        selectBtn: 'Интихоб',
+        daysWord: 'рӯз',
+        perPerson: 'барои 1 нафар',
+        emptyCatalog: 'Аз рӯи филтр самте ёфт нашуд.'
+      }
+    };
+
+    const state = {
+      lang: 'ru',
+      currency: 'TJS',
+      fxRate: CONFIG.fx.fallbackRate,
+      fxStatus: 'fallback',
+      fxUpdatedAt: null,
+      onlyFavorites: false,
+      favorites: new Set(),
+      selectedTourId: TOURS[0].id
+    };
+
+    function getLocalizedText(field, lang = state.lang) {
+      if (typeof field === 'string') return field;
+      return field?.[lang] || field?.ru || field?.en || '';
+    }
+
+    function getUsdToTjsRate() {
+      return Number.isFinite(state.fxRate) && state.fxRate > 0
+        ? state.fxRate
+        : CONFIG.fx.fallbackRate;
+    }
+
+    function formatMoney(usdAmount, currency = state.currency) {
+      const rate = getUsdToTjsRate();
+      if (currency === 'TJS') {
+        const tjs = Math.round(usdAmount * rate);
+        return `${tjs.toLocaleString('ru-RU')} TJS`;
+      }
+      return `$${Math.round(usdAmount).toLocaleString('en-US')} USD`;
+    }
+
+    // 1. Живые часы Душанбе (Asia/Dushanbe)
+    function updateDushanbeClock() {
+      const now = new Date();
+      const localeMap = { ru: 'ru-RU', en: 'en-US', tj: 'ru-RU' };
+      const locale = localeMap[state.lang] || 'ru-RU';
+
+      const timeStr = new Intl.DateTimeFormat(locale, {
+        timeZone: CONFIG.timezone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now);
+
+      const dateStr = new Intl.DateTimeFormat(locale, {
+        timeZone: CONFIG.timezone,
+        day: '2-digit',
+        month: 'short'
+      }).format(now);
+
+      const clockTimeEl = document.getElementById('dushanbeClockTime');
+      const clockDateEl = document.getElementById('dushanbeClockDate');
+      const contactClockEl = document.getElementById('contactDushanbeTime');
+
+      if (clockTimeEl) clockTimeEl.textContent = timeStr;
+      if (clockDateEl) clockDateEl.textContent = `• ${dateStr}`;
+      if (contactClockEl) contactClockEl.textContent = `${timeStr} (${dateStr})`;
+    }
+
+    // 2. Автоматический курс USD -> TJS с кэшем 24ч и резервным фолбэком
+    function loadCachedFxRate() {
+      try {
+        const rawRate = localStorage.getItem(CONFIG.fx.storageRateKey);
+        const rawTime = localStorage.getItem(CONFIG.fx.storageTimeKey);
+        const parsedRate = Number(rawRate);
+        const parsedTime = Number(rawTime);
+        if (Number.isFinite(parsedRate) && parsedRate > 0) {
+          state.fxRate = parsedRate;
+          state.fxUpdatedAt = Number.isFinite(parsedTime) && parsedTime > 0 ? parsedTime : null;
+          state.fxStatus = 'cached';
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function updateRateIndicators() {
+      const rate = getUsdToTjsRate().toFixed(2);
+      const rateText = `1 USD = ${rate} TJS`;
+      const rateValueEl = document.getElementById('rateValueText');
+      const rateSourceEl = document.getElementById('rateSourceText');
+      const sumRateEl = document.getElementById('sumRateVal');
+
+      if (rateValueEl) rateValueEl.textContent = rateText;
+      if (sumRateEl) sumRateEl.textContent = rateText;
+
+      if (rateSourceEl) {
+        if (state.fxStatus === 'live' && state.fxUpdatedAt) {
+          const updatedLabel = new Intl.DateTimeFormat('ru-RU', {
+            timeZone: CONFIG.timezone,
+            day: '2-digit',
+            month: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          }).format(new Date(state.fxUpdatedAt));
+          rateSourceEl.textContent = `(обновлено ${updatedLabel}, Душанбе)`;
+        } else if (state.fxStatus === 'cached') {
+          rateSourceEl.textContent = '(из кэша браузера)';
+        } else {
+          rateSourceEl.textContent = '(резервный курс)';
+        }
+      }
+    }
+
+    async function refreshUsdToTjsRate(force = false) {
+      const hasCache = loadCachedFxRate();
+      const isFresh =
+        hasCache &&
+        state.fxUpdatedAt &&
+        Date.now() - state.fxUpdatedAt < CONFIG.fx.cacheTtlMs;
+
+      updateRateIndicators();
+      if (isFresh && !force) return;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), CONFIG.fx.timeoutMs);
+
+      try {
+        const res = await fetch(CONFIG.fx.endpoint, {
+          signal: controller.signal,
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const tjsRate = Number(data?.rates?.TJS);
+        if (!Number.isFinite(tjsRate) || tjsRate <= 0) {
+          throw new Error('Invalid TJS rate');
+        }
+
+        state.fxRate = tjsRate;
+        state.fxUpdatedAt = Date.now();
+        state.fxStatus = 'live';
+
+        try {
+          localStorage.setItem(CONFIG.fx.storageRateKey, String(tjsRate));
+          localStorage.setItem(CONFIG.fx.storageTimeKey, String(state.fxUpdatedAt));
+        } catch (_) {}
+      } catch (_) {
+        if (!hasCache) {
+          state.fxRate = CONFIG.fx.fallbackRate;
+          state.fxStatus = 'fallback';
+        }
+      } finally {
+        clearTimeout(timer);
+        updateRateIndicators();
+        renderTours();
+        updateBuilderSummary();
+      }
+    }
+
+    // 3. Безопасная замена битых изображений на фирменную карточку
+    function attachImageFallback(imgEl, title, subtitle) {
+      if (!imgEl || imgEl.dataset.fallbackBound) return;
+      imgEl.dataset.fallbackBound = '1';
+      imgEl.addEventListener('error', () => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'img-fallback';
+        const sub = document.createElement('span');
+        sub.textContent = subtitle || 'NilyFly Travel';
+        const strong = document.createElement('strong');
+        strong.textContent = title || 'NilyFly';
+        wrapper.append(sub, strong);
+        imgEl.replaceWith(wrapper);
+      }, { once: true });
+    }
+
+    function loadFavorites() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CONFIG.storageFavKey) || '[]');
+        if (Array.isArray(raw)) state.favorites = new Set(raw);
+      } catch (_) {}
+      updateFavCounter();
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(CONFIG.storageFavKey, JSON.stringify([...state.favorites]));
+      } catch (_) {}
+      updateFavCounter();
+    }
+
+    function updateFavCounter() {
+      const el = document.getElementById('favCount');
+      if (el) el.textContent = String(state.favorites.size);
+    }
+
+    function applyTranslations() {
+      const dict = I18N[state.lang] || I18N.ru;
+      document.documentElement.lang = state.lang === 'tj' ? 'tg' : state.lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const clockLbl = document.getElementById('dushanbeClockLabel');
+      if (clockLbl) clockLbl.textContent = dict.clockLabel;
+
+      populateTourSelect();
+      renderTours();
+      updateBuilderSummary();
+      updateDushanbeClock();
+    }
+
+    function getFilteredTours() {
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const region = document.getElementById('regionFilter')?.value || 'all';
+      const sort = document.getElementById('sortSelect')?.value || 'default';
+
+      let list = TOURS.filter((tour) => {
+        if (state.onlyFavorites && !state.favorites.has(tour.id)) return false;
+        if (region !== 'all' && tour.region !== region) return false;
+        if (!query) return true;
+        const haystack = [
+          getLocalizedText(tour.title, 'ru'),
+          getLocalizedText(tour.title, 'en'),
+          getLocalizedText(tour.title, 'tj'),
+          tour.country,
+          getLocalizedText(tour.desc)
+        ].join(' ').toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (sort === 'price-asc') list = [...list].sort((a, b) => a.baseUsd - b.baseUsd);
+      if (sort === 'price-desc') list = [...list].sort((a, b) => b.baseUsd - a.baseUsd);
+      if (sort === 'days-asc') list = [...list].sort((a, b) => a.days - b.days);
+      return list;
+    }
+
+    function renderTours() {
+      const grid = document.getElementById('toursGrid');
+      if (!grid) return;
+      const dict = I18N[state.lang] || I18N.ru;
+      const tours = getFilteredTours();
+      grid.innerHTML = '';
+
+      if (!tours.length) {
+        const empty = document.createElement('div');
+        empty.className = 'panel';
+        empty.style.gridColumn = '1 / -1';
+        empty.textContent = dict.emptyCatalog;
+        grid.appendChild(empty);
+        return;
+      }
+
+      tours.forEach((tour) => {
+        const title = getLocalizedText(tour.title);
+        const desc = getLocalizedText(tour.desc);
+        const isFav = state.favorites.has(tour.id);
+        const altCurrency = state.currency === 'TJS' ? 'USD' : 'TJS';
+
+        const card = document.createElement('article');
+        card.className = 'tour-card';
+
+        const media = document.createElement('div');
+        media.className = 'tour-media';
+
+        const img = document.createElement('img');
+        img.src = tour.image;
+        img.alt = `${title} — ${tour.country}`;
+        img.loading = 'lazy';
+        attachImageFallback(img, title, tour.country);
+
+        const tag = document.createElement('span');
+        tag.className = 'tag-pill';
+        tag.textContent = `${tour.country} • ${tour.days} ${dict.daysWord}`;
+
+        const favBtn = document.createElement('button');
+        favBtn.type = 'button';
+        favBtn.className = `fav-btn${isFav ? ' active' : ''}`;
+        favBtn.textContent = isFav ? '★' : '☆';
+        favBtn.title = dict.favBtn;
+        favBtn.addEventListener('click', () => {
+          if (state.favorites.has(tour.id)) state.favorites.delete(tour.id);
+          else state.favorites.add(tour.id);
+          saveFavorites();
+          renderTours();
+        });
+
+        media.append(img, tag, favBtn);
+
+        const body = document.createElement('div');
+        body.className = 'tour-body';
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'tour-title';
+        titleEl.textContent = title;
+
+        const descEl = document.createElement('p');
+        descEl.className = 'tour-desc';
+        descEl.textContent = desc;
+
+        const footer = document.createElement('div');
+        footer.className = 'tour-footer';
+
+        const priceBox = document.createElement('div');
+        priceBox.className = 'price-box';
+        const mainPrice = document.createElement('strong');
+        mainPrice.textContent = formatMoney(tour.baseUsd, state.currency);
+        const subPrice = document.createElement('small');
+        subPrice.textContent = `${formatMoney(tour.baseUsd, altCurrency)} • ${dict.perPerson}`;
+        priceBox.append(mainPrice, subPrice);
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        const detailsBtn = document.createElement('button');
+        detailsBtn.type = 'button';
+        detailsBtn.className = 'btn-secondary btn-sm';
+        detailsBtn.textContent = dict.detailsBtn;
+        detailsBtn.addEventListener('click', () => openTourModal(tour));
+
+        const selectBtn = document.createElement('button');
+        selectBtn.type = 'button';
+        selectBtn.className = 'btn-primary btn-sm';
+        selectBtn.textContent = dict.selectBtn;
+        selectBtn.addEventListener('click', () => selectTourInBuilder(tour.id));
+
+        actions.append(detailsBtn, selectBtn);
+        footer.append(priceBox, actions);
+        body.append(titleEl, descEl, footer);
+        card.append(media, body);
+        grid.appendChild(card);
+      });
+    }
+
+    function populateTourSelect() {
+      const select = document.getElementById('tourSelect');
+      if (!select) return;
+      const current = select.value || state.selectedTourId;
+      select.innerHTML = '';
+      TOURS.forEach((tour) => {
+        const opt = document.createElement('option');
+        opt.value = tour.id;
+        opt.textContent = `${getLocalizedText(tour.title)} (${tour.country})`;
+        select.appendChild(opt);
+      });
+      if (TOURS.some((t) => t.id === current)) select.value = current;
+    }
+
+    function selectTourInBuilder(tourId) {
+      state.selectedTourId = tourId;
+      const tour = TOURS.find((t) => t.id === tourId);
+      const select = document.getElementById('tourSelect');
+      const nightsInput = document.getElementById('nightsInput');
+      if (select) select.value = tourId;
+      if (tour && nightsInput) nightsInput.value = String(Math.max(1, tour.days - 1));
+      updateBuilderSummary();
+      document.getElementById('builder')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function calculateQuote() {
+      const tourId = document.getElementById('tourSelect')?.value || TOURS[0].id;
+      const tour = TOURS.find((t) => t.id === tourId) || TOURS[0];
+      const nights = Math.max(1, Number(document.getElementById('nightsInput')?.value) || 5);
+      const adults = Math.max(1, Number(document.getElementById('adultsInput')?.value) || 2);
+      const children = Math.max(0, Number(document.getElementById('childrenInput')?.value) || 0);
+      const tierMultiplier = Number(document.getElementById('tierSelect')?.value) || 1;
+
+      const baseNights = Math.max(1, tour.days - 1);
+      const durationFactor = 0.65 + 0.35 * (nights / baseNights);
+      const paxFactor = adults + children * 0.7;
+      const totalUsd = tour.baseUsd * durationFactor * paxFactor * tierMultiplier;
+
+      return { tour, nights, adults, children, tierMultiplier, totalUsd };
+    }
+
+    function updateBuilderSummary() {
+      const q = calculateQuote();
+      const altCurrency = state.currency === 'TJS' ? 'USD' : 'TJS';
+      document.getElementById('sumTourName').textContent = `${getLocalizedText(q.tour.title)} (${q.tour.country})`;
+      document.getElementById('sumTravelersVal').textContent = `${q.adults} взр.${q.children ? ` + ${q.children} дет.` : ''}`;
+      document.getElementById('sumNightsVal').textContent = `${q.nights} ноч.`;
+      document.getElementById('sumTotalPrice').textContent = formatMoney(q.totalUsd, state.currency);
+      document.getElementById('sumAltPrice').textContent = `≈ ${formatMoney(q.totalUsd, altCurrency)}`;
+    }
+
+    function buildInquiryMessage() {
+      const name = (document.getElementById('clientName')?.value || '').trim();
+      const phone = (document.getElementById('clientPhone')?.value || '').trim();
+      const date = document.getElementById('departureDate')?.value || '';
+      const notes = (document.getElementById('clientNotes')?.value || '').trim();
+      const statusEl = document.getElementById('bookingStatus');
+
+      if (!name || !phone || !date) {
+        statusEl.textContent = 'Пожалуйста, укажите дату вылета, ваше имя и контактный телефон.';
+        return null;
+      }
+
+      const q = calculateQuote();
+      const tjsTotal = formatMoney(q.totalUsd, 'TJS');
+      const usdTotal = formatMoney(q.totalUsd, 'USD');
+
+      statusEl.textContent = 'Заявка сформирована. Открываем мессенджер...';
+      return [
+        'Здравствуйте, NilyFly! Хочу рассчитать и забронировать тур:',
+        `• Направление: ${getLocalizedText(q.tour.title, 'ru')} (${q.tour.country})`,
+        `• Дата старта: ${date}`,
+        `• Ночей: ${q.nights}`,
+        `• Туристы: ${q.adults} взр., ${q.children} дет.`,
+        `• Ориентировочный бюджет: ${tjsTotal} (${usdTotal})`,
+        `• Имя: ${name}`,
+        `• Контакт: ${phone}`,
+        notes ? `• Пожелания: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function openTourModal(tour) {
+      const backdrop = document.getElementById('tourModalBackdrop');
+      const img = document.getElementById('modalImg');
+      const title = getLocalizedText(tour.title);
+      img.src = tour.image;
+      img.alt = title;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMeta').textContent = `${tour.country} • ${tour.days} дн.`;
+      document.getElementById('modalDesc').textContent = getLocalizedText(tour.desc);
+      document.getElementById('modalPrice').textContent = formatMoney(tour.baseUsd, state.currency);
+      document.getElementById('modalAltPrice').textContent = `≈ ${formatMoney(tour.baseUsd, state.currency === 'TJS' ? 'USD' : 'TJS')}`;
+
+      const selectBtn = document.getElementById('modalSelectBtn');
+      selectBtn.onclick = () => {
+        backdrop.classList.remove('open');
+        selectTourInBuilder(tour.id);
+      };
+      backdrop.classList.add('open');
+    }
+
+    function init() {
+      const heroImg = document.getElementById('heroImage');
+      attachImageFallback(heroImg, 'Памирский тракт', 'Таджикистан • NilyFly');
+
+      const tomorrow = new Date(Date.now() + 86400000 * 7).toISOString().slice(0, 10);
+      const dateInput = document.getElementById('departureDate');
+      if (dateInput) dateInput.value = tomorrow;
+
+      loadFavorites();
+      populateTourSelect();
+      applyTranslations();
+
+      updateDushanbeClock();
+      setInterval(updateDushanbeClock, 1000);
+
+      refreshUsdToTjsRate(false);
+      setInterval(() => refreshUsdToTjsRate(true), CONFIG.fx.cacheTtlMs);
+
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.lang = btn.dataset.lang;
+          document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b === btn));
+          applyTranslations();
+        });
+      });
+
+      document.querySelectorAll('[data-curr]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currency = btn.dataset.curr;
+          document.querySelectorAll('[data-curr]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderTours();
+          updateBuilderSummary();
+        });
+      });
+
+      const favFilterBtn = document.getElementById('favFilterBtn');
+      favFilterBtn?.addEventListener('click', () => {
+        state.onlyFavorites = !state.onlyFavorites;
+        favFilterBtn.classList.toggle('active', state.onlyFavorites);
+        renderTours();
+      });
+
+      ['searchInput', 'regionFilter', 'sortSelect'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('input', renderTours);
+        document.getElementById(id)?.addEventListener('change', renderTours);
+      });
+
+      document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('regionFilter').value = 'all';
+        document.getElementById('sortSelect').value = 'default';
+        state.onlyFavorites = false;
+        favFilterBtn?.classList.remove('active');
+        renderTours();
+      });
+
+      ['tourSelect', 'nightsInput', 'adultsInput', 'childrenInput', 'tierSelect'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('input', updateBuilderSummary);
+        document.getElementById(id)?.addEventListener('change', updateBuilderSummary);
+      });
+
+      document.getElementById('sendWhatsAppBtn')?.addEventListener('click', () => {
+        const msg = buildInquiryMessage();
+        if (!msg) return;
+        window.open(`https://wa.me/${CONFIG.contacts.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('sendTelegramBtn')?.addEventListener('click', () => {
+        const msg = buildInquiryMessage();
+        if (!msg) return;
+        window.open(`https://t.me/${CONFIG.contacts.telegramHandle}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      const backdrop = document.getElementById('tourModalBackdrop');
+      document.getElementById('closeModalBtn')?.addEventListener('click', () => backdrop.classList.remove('open'));
+      backdrop?.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
